@@ -1,70 +1,75 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useTechColors } from '~/composable/useTechColors'
 import { useResume } from '~/composable/useResume'
 
 const { workExperience, teachingExperience, educationHistory } = useResume()
-const { getColor } = useTechColors()
-const activeTab = ref('dev') // 'dev' | 'teacher' | 'education'
+const activeTab = ref<'dev' | 'teacher' | 'education'>('dev')
 
-const toggleTab = (tab: string) => {
+const toggleTab = (tab: 'dev' | 'teacher' | 'education') => {
   activeTab.value = tab
 }
 </script>
 
 <template>
-  <section id="experiencia" class="py-24 bg-zinc-950 transition-colors duration-500">
+  <section id="experiencia" class="py-24 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
     <div class="max-w-6xl mx-auto px-6">
       
       <div class="text-center mb-16 space-y-4">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-950/40 text-blue-300 border border-blue-800/60">
-          <Icon name="lucide:briefcase" size="14" /> Experiencia & Liderazgo
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-800">
+          <Icon name="material-symbols:work" size="14" />
+          Trayectoria & Liderazgo
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-zinc-100 tracking-tight">
-          Trayectoria <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">Profesional</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
+          Experiencia
+          <span class="text-blue-600 dark:text-blue-500">
+            Profesional
+          </span>
         </h2>
-        <p class="text-zinc-400 max-w-2xl mx-auto text-base sm:text-lg">
-          Dos facetas, un mismo objetivo: <strong class="text-zinc-200">Crear valor a través de la arquitectura y la ingeniería de software.</strong>
+        <p class="text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto text-base sm:text-lg">
+          Ingeniería de software en producción y formación de talento técnico bajo estándares de arquitectura y agilidad.
         </p>
       </div>
 
       <div class="flex justify-center mb-12">
-        <div class="bg-zinc-900 p-1.5 rounded-2xl shadow-lg border border-zinc-800 flex gap-2">
+        <div class="bg-zinc-100 dark:bg-zinc-900 p-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-2 justify-center">
           
           <button 
             @click="toggleTab('dev')"
-            class="px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 flex items-center gap-2"
+            class="px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             :class="activeTab === 'dev' 
-              ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' 
-              : 'text-zinc-400 hover:text-zinc-100'"
+              ? 'bg-blue-600 text-white shadow-sm' 
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'"
           >
-            <Icon name="lucide:code-2" size="18" /> Desarrollador & Tech Lead
+            <Icon name="material-symbols:code" size="16" />
+            Software Engineering
           </button>
           
           <button 
             @click="toggleTab('teacher')"
-            class="px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 flex items-center gap-2"
+            class="px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             :class="activeTab === 'teacher' 
-              ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/20' 
-              : 'text-zinc-400 hover:text-zinc-100'"
+              ? 'bg-blue-600 text-white shadow-sm' 
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'"
           >
-            <Icon name="lucide:graduation-cap" size="18" /> Docente & Coach Ágil
+            <Icon name="material-symbols:school" size="16" />
+            Docencia & Mentoría
           </button>
 
           <button 
             @click="toggleTab('education')"
-            class="px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 flex items-center gap-2"
+            class="px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             :class="activeTab === 'education' 
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20' 
-              : 'text-zinc-400 hover:text-zinc-100'"
+              ? 'bg-blue-600 text-white shadow-sm' 
+              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'"
           >
-            <Icon name="lucide:book-open" size="18" /> Formación & Certificaciones
+            <Icon name="material-symbols:verified" size="16" />
+            Formación & Certificaciones
           </button>
 
         </div>
       </div>
 
-      <div class="relative min-h-[500px]">
+      <div class="relative min-h-[400px]">
         
         <Transition name="fade" mode="out-in">
           <!-- DEV EXPERIENCE -->
@@ -72,38 +77,31 @@ const toggleTab = (tab: string) => {
             <div 
               v-for="job in workExperience" 
               :key="job.id" 
-              class="relative pl-8 border-l-2 border-zinc-800 hover:border-blue-500 transition-colors duration-300"
+              class="relative pl-8 border-l-2 border-zinc-200 dark:border-zinc-800"
             >
-              
-              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-zinc-950"></div>
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-zinc-950"></div>
 
               <div class="mb-3">
-                <h3 class="text-2xl font-bold text-zinc-100">{{ job.name }}</h3>
+                <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">{{ job.name }}</h3>
               </div>
 
               <div 
                 v-for="role in job.roles" 
                 :key="role.id" 
-                class="mb-6 last:mb-0 bg-zinc-900/70 p-6 rounded-2xl shadow-sm border border-zinc-800 hover:shadow-lg transition-all backdrop-blur-md"
+                class="mb-6 last:mb-0 bg-zinc-50 dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-3"
               >
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-3">
-                  <h4 class="text-lg font-bold text-blue-400">{{ role.title }}</h4>
-                  <span class="text-xs font-mono text-zinc-400 bg-zinc-950 px-3 py-1 rounded-md border border-zinc-800">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
+                  <h4 class="text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400">{{ role.title }}</h4>
+                  <span class="text-xs font-mono text-zinc-600 dark:text-zinc-400 bg-white dark:bg-zinc-950 px-3 py-1 rounded border border-zinc-200 dark:border-zinc-800">
                     {{ role.period }}
                   </span>
                 </div>
-                <p class="text-zinc-300 text-sm mb-4 leading-relaxed font-normal">
+                <p class="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed font-normal whitespace-pre-line">
                   {{ role.description }}
                 </p>
-                <div class="flex flex-wrap gap-2">
-                  <span 
-                    v-for="tech in role.techStack" 
-                    :key="tech" 
-                    :class="getColor(tech)"
-                    class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-zinc-950/60 border-zinc-800"
-                  >
-                    {{ tech }}
-                  </span>
+                <div class="flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                  <Icon name="material-symbols:terminal" size="14" class="shrink-0 text-zinc-400" />
+                  <span>{{ role.techStack.join(' · ') }}</span>
                 </div>
               </div>
             </div>
@@ -114,38 +112,31 @@ const toggleTab = (tab: string) => {
             <div 
               v-for="school in teachingExperience" 
               :key="school.id" 
-              class="relative pl-8 border-l-2 border-zinc-800 hover:border-emerald-500 transition-colors duration-300"
+              class="relative pl-8 border-l-2 border-zinc-200 dark:border-zinc-800"
             >
-              
-              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-zinc-950"></div>
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-zinc-950"></div>
 
               <div class="mb-3">
-                <h3 class="text-2xl font-bold text-zinc-100">{{ school.name }}</h3>
+                <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">{{ school.name }}</h3>
               </div>
 
               <div 
                 v-for="role in school.roles" 
                 :key="role.id" 
-                class="mb-6 last:mb-0 bg-zinc-900/70 p-6 rounded-2xl shadow-sm border border-zinc-800 hover:shadow-lg transition-all backdrop-blur-md border-t-4 border-t-emerald-500/30"
+                class="mb-6 last:mb-0 bg-zinc-50 dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-3"
               >
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-3">
-                  <h4 class="text-lg font-bold text-emerald-400">{{ role.title }}</h4>
-                  <span class="text-xs font-mono text-zinc-400 bg-zinc-950 px-3 py-1 rounded-md border border-zinc-800">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
+                  <h4 class="text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400">{{ role.title }}</h4>
+                  <span class="text-xs font-mono text-zinc-600 dark:text-zinc-400 bg-white dark:bg-zinc-950 px-3 py-1 rounded border border-zinc-200 dark:border-zinc-800">
                     {{ role.period }}
                   </span>
                 </div>
-                <p class="text-zinc-300 text-sm mb-4 leading-relaxed font-normal">
+                <p class="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed font-normal whitespace-pre-line">
                   {{ role.description }}
                 </p>
-                <div class="flex flex-wrap gap-2">
-                  <span 
-                    v-for="tech in role.techStack" 
-                    :key="tech" 
-                    :class="getColor(tech)"
-                    class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-zinc-950/60 border-zinc-800"
-                  >
-                    {{ tech }}
-                  </span>
+                <div class="flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                  <Icon name="material-symbols:terminal" size="14" class="shrink-0 text-zinc-400" />
+                  <span>{{ role.techStack.join(' · ') }}</span>
                 </div>
               </div>
             </div>
@@ -156,38 +147,31 @@ const toggleTab = (tab: string) => {
             <div 
               v-for="school in educationHistory" 
               :key="school.id" 
-              class="relative pl-8 border-l-2 border-zinc-800 hover:border-indigo-500 transition-colors duration-300"
+              class="relative pl-8 border-l-2 border-zinc-200 dark:border-zinc-800"
             >
-              
-              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-zinc-950"></div>
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-zinc-950"></div>
 
               <div class="mb-3">
-                <h3 class="text-2xl font-bold text-zinc-100">{{ school.name }}</h3>
+                <h3 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">{{ school.name }}</h3>
               </div>
 
               <div 
                 v-for="role in school.roles" 
                 :key="role.id" 
-                class="mb-6 last:mb-0 bg-zinc-900/70 p-6 rounded-2xl shadow-sm border border-zinc-800 hover:shadow-lg transition-all backdrop-blur-md border-t-4 border-t-indigo-500/30"
+                class="mb-6 last:mb-0 bg-zinc-50 dark:bg-zinc-900 p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-3"
               >
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-3">
-                  <h4 class="text-lg font-bold text-indigo-400">{{ role.title }}</h4>
-                  <span class="text-xs font-mono text-zinc-400 bg-zinc-950 px-3 py-1 rounded-md border border-zinc-800">
+                <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
+                  <h4 class="text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400">{{ role.title }}</h4>
+                  <span class="text-xs font-mono text-zinc-600 dark:text-zinc-400 bg-white dark:bg-zinc-950 px-3 py-1 rounded border border-zinc-200 dark:border-zinc-800">
                     {{ role.period }}
                   </span>
                 </div>
-                <p class="text-zinc-300 text-sm mb-4 leading-relaxed font-normal whitespace-pre-line">
+                <p class="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed font-normal whitespace-pre-line">
                   {{ role.description }}
                 </p>
-                <div class="flex flex-wrap gap-2">
-                  <span 
-                    v-for="tech in role.techStack" 
-                    :key="tech" 
-                    :class="getColor(tech)"
-                    class="text-xs font-semibold px-2.5 py-1 rounded-lg border bg-zinc-950/60 border-zinc-800"
-                  >
-                    {{ tech }}
-                  </span>
+                <div class="flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                  <Icon name="material-symbols:terminal" size="14" class="shrink-0 text-zinc-400" />
+                  <span>{{ role.techStack.join(' · ') }}</span>
                 </div>
               </div>
             </div>
@@ -202,12 +186,11 @@ const toggleTab = (tab: string) => {
 <style scoped>
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-  transform: translateY(10px);
 }
 </style>

@@ -1,5 +1,5 @@
 // types/resume.ts
-export type ProjectCategory = 'fullstack' | 'mobile' | 'backend' | 'content';
+export type ProjectCategory = 'fullstack' | 'mobile' | 'backend' | 'content' | 'SaaS B2B & GovTech' | string;
 
 export interface Role {
     id: number;
@@ -75,5 +75,6 @@ export interface Skill {
 export interface SkillCategory {
     title: string;
     icon: string;
+    domainDescription?: string;
     skills: Skill[];
 }

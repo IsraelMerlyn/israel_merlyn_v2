@@ -1,39 +1,50 @@
-/* Animación de entrada para el Hero: Fade + Slide Up */
-@keyframes fadeInUp {
-  from {
+/* Animación de entrada sutil para el Hero: Fade + Slide Up Sutil (8px) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
     opacity: 0;
-    transform: translateY(24px);
+    animation: fadeInUp 0.5s ease-out forwards;
+    will-change: opacity, transform;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  /* Delays escalonados para la carga del Hero */
+  .delay-100 {
+    animation-delay: 80ms;
+  }
+
+  .delay-200 {
+    animation-delay: 160ms;
+  }
+
+  .delay-300 {
+    animation-delay: 240ms;
+  }
+
+  .delay-400 {
+    animation-delay: 320ms;
+  }
+
+  .delay-500 {
+    animation-delay: 400ms;
   }
 }
 
-.animate-fade-in-up {
-  opacity: 0;
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Delays escalonados para la carga del Hero */
-.delay-100 {
-  animation-delay: 100ms;
-}
-
-.delay-200 {
-  animation-delay: 200ms;
-}
-
-.delay-300 {
-  animation-delay: 300ms;
-}
-
-.delay-400 {
-  animation-delay: 400ms;
-}
-
-.delay-500 {
-  animation-delay: 500ms;
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }
 
 /* Skeleton Loader Animado (gradiente pulsante) */
@@ -47,18 +58,7 @@
 }
 
 .skeleton-loader {
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, #18181b 25%, #27272a 50%, #18181b 75%);
   background-size: 200% 100%;
   animation: skeleton-pulse 1.5s infinite linear;
-}
-
-.dark .skeleton-loader {
-  background: linear-gradient(90deg, #111827 25%, #1f2937 50%, #111827 75%);
-  background-size: 200% 100%;
-  animation: skeleton-pulse 1.5s infinite linear;
-}
-
-/* Transiciones personalizadas para Hover en tarjetas */
-.transition-glow {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }

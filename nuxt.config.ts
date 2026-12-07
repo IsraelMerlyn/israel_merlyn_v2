@@ -2,7 +2,8 @@
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
+  telemetry: false,
 
   modules: [
     '@nuxtjs/tailwindcss',
@@ -22,25 +23,25 @@ export default defineNuxtConfig({
     pageTransition: { name: 'blur', mode: 'out-in' },
     layoutTransition: { name: 'blur', mode: 'out-in' },
     head: {
-      title: 'Josue Israel Vasquez | SSr Software Engineer · Flutter & Vue 3',
+      title: 'Josue Israel Vásquez | Software Engineer',
       htmlAttrs: {
         lang: 'es'
       },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Portafolio de Josue Israel Vasquez, SSr Software Engineer y Tech Lead. Especialista en Flutter, Vue 3, Nuxt 3 y Spring Boot.' },
+        { name: 'description', content: 'Portafolio de Josue Israel Vásquez, Software Engineer. Especialista en Flutter (Google Play), Next.js, Spring Boot 3 e IA Soberana On-Premise.' },
         // Open Graph / Facebook
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: 'https://portafolio-israelmerlyn.netlify.app/' },
-        { property: 'og:title', content: 'Josue Israel Vasquez | SSr Software Engineer · Flutter & Vue 3' },
-        { property: 'og:description', content: 'Portafolio de Josue Israel Vasquez, SSr Software Engineer y Tech Lead. Especialista en Flutter, Vue 3, Nuxt 3 y Spring Boot.' },
+        { property: 'og:title', content: 'Josue Israel Vásquez | Software Engineer' },
+        { property: 'og:description', content: 'Portafolio de Josue Israel Vásquez, Software Engineer. Especialista en Flutter (Google Play), Next.js, Spring Boot 3 e IA Soberana On-Premise.' },
         { property: 'og:image', content: 'https://portafolio-israelmerlyn.netlify.app/home.png' },
         // Twitter
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:url', content: 'https://portafolio-israelmerlyn.netlify.app/' },
-        { name: 'twitter:title', content: 'Josue Israel Vasquez | SSr Software Engineer · Flutter & Vue 3' },
-        { name: 'twitter:description', content: 'Portafolio de Josue Israel Vasquez, SSr Software Engineer y Tech Lead. Especialista en Flutter, Vue 3, Nuxt 3 y Spring Boot.' },
+        { name: 'twitter:title', content: 'Josue Israel Vásquez | Software Engineer' },
+        { name: 'twitter:description', content: 'Portafolio de Josue Israel Vásquez, Software Engineer. Especialista en Flutter (Google Play), Next.js, Spring Boot 3 e IA Soberana On-Premise.' },
         { name: 'twitter:image', content: 'https://portafolio-israelmerlyn.netlify.app/home.png' }
       ],
       link: [
@@ -58,6 +59,9 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'netlify-static',
+    prerender: {
+      routes: ['/', '/privacidad/lotex'],
+    },
   },
 
   pwa: {
@@ -66,11 +70,11 @@ export default defineNuxtConfig({
     manifestFilename: 'manifest.webmanifest',
     injectRegister: 'auto',
     manifest: {
-      name: 'Josue Israel Portfolio',
+      name: 'Israel Merlyn Portfolio',
       short_name: 'Israel Dev',
-      description: 'Portafolio Profesional de Josue Israel Vasquez',
-      theme_color: '#0A0F1E',
-      background_color: '#0A0F1E',
+      description: 'Portafolio Profesional de Josue Israel Vásquez, Software Engineer',
+      theme_color: '#09090b',
+      background_color: '#09090b',
       display: 'standalone',
       orientation: 'portrait',
       scope: '/',

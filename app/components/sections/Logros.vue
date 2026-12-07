@@ -52,7 +52,7 @@ const achievements = [
       
       <div class="text-center mb-16 space-y-4">
         <h2 class="text-3xl md:text-5xl font-black text-zinc-100 tracking-tight">
-          Trayectoria & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Impacto</span>
+          Trayectoria & <span class="text-blue-600 dark:text-blue-500">Impacto</span>
         </h2>
         <p class="text-zinc-400 max-w-2xl mx-auto text-base sm:text-lg font-normal">
           No solo escribo código; construyo conocimiento. Mi carrera combina la ejecución técnica con la formación de talento.

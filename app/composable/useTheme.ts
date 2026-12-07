@@ -1,39 +1,49 @@
 // composables/useTheme.ts
 export const useTheme = () => {
-    const isDark = useState('theme', () => true) // Empezamos en true (Dark)
+    // Estado reactivo global compartido en toda la aplicación Nuxt
+    const isDark = useState<boolean>('is_dark_theme', () => true)
 
-    // Función simple para cambiar el valor
-    const toggleTheme = () => {
-        isDark.value = !isDark.value
+    const applyTheme = (dark: boolean) => {
+        isDark.value = dark
+        if (import.meta.client) {
+            const html = document.documentElement
+            if (dark) {
+                html.classList.add('dark')
+                localStorage.setItem('theme', 'dark')
+            } else {
+                html.classList.remove('dark')
+                localStorage.setItem('theme', 'light')
+            }
+        }
     }
 
-    // Watcher: Cuando isDark cambie, ejecutamos esto automáticamente
-    // Esto es más "Vue Style" y menos imperativo
-    watch(isDark, (val) => {
+    const toggleTheme = () => {
+        applyTheme(!isDark.value)
+    }
+
+    const initTheme = () => {
         if (import.meta.client) {
-            const html = document.documentElement
-            const themeColor = val ? 'dark' : 'light'
-
-            // Actualizamos clase en HTML
-            val ? html.classList.add('dark') : html.classList.remove('dark')
-
-            // Guardamos en local storage
-            localStorage.setItem('theme', themeColor)
-        }
-    })
-
-    // Inicialización (Client-side only)
-    onMounted(() => {
-        if (import.meta.client) {
-            const savedTheme = localStorage.getItem('theme')
-            if (savedTheme) {
-                isDark.value = savedTheme === 'dark'
+            const saved = localStorage.getItem('theme')
+            if (saved) {
+                applyTheme(saved === 'dark')
+            } else {
+                const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+                applyTheme(mediaQuery.matches)
+                try {
+                    mediaQuery.addEventListener('change', (e) => {
+                        if (!localStorage.getItem('theme')) {
+                            applyTheme(e.matches)
+                        }
+                    })
+                } catch (_) {}
             }
-            // Forzar la actualización inicial del DOM
-            const html = document.documentElement
-            isDark.value ? html.classList.add('dark') : html.classList.remove('dark')
         }
-    })
+    }
 
-    return { isDark, toggleTheme }
+    return {
+        isDark,
+        toggleTheme,
+        applyTheme,
+        initTheme
+    }
 }

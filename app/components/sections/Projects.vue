@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useResume } from '~/composable/useResume'
-import type { ProjectItem, ProjectCategory } from '~/type/resume'
+import type { ProjectItem } from '~/type/resume'
 
 const { featuredProjects } = useResume()
 
@@ -10,14 +10,17 @@ const selectedProject = ref<ProjectItem | null>(null)
 const isModalOpen = ref<boolean>(false)
 
 const categories = [
-  { label: 'Todos los Proyectos', value: 'all', icon: 'lucide:layout-grid' },
-  { label: 'Enterprise & Fullstack', value: 'fullstack', icon: 'lucide:server' },
-  { label: 'Mobile Engineering', value: 'mobile', icon: 'lucide:smartphone' },
-  { label: 'Backend & System AI', value: 'backend', icon: 'lucide:cpu' },
+  { label: 'Todos los Proyectos', value: 'all', icon: 'material-symbols:grid-view' },
+  { label: 'Fullstack & Enterprise', value: 'fullstack', icon: 'material-symbols:dns' },
+  { label: 'Mobile Engineering', value: 'mobile', icon: 'material-symbols:phone-android' },
+  { label: 'Backend & System AI', value: 'backend', icon: 'material-symbols:terminal' },
 ]
 
 const filteredProjects = computed(() => {
   if (selectedCategory.value === 'all') return featuredProjects
+  if (selectedCategory.value === 'fullstack') {
+    return featuredProjects.filter(p => p.category === 'fullstack' || p.category === 'SaaS B2B & GovTech')
+  }
   return featuredProjects.filter(p => p.category === selectedCategory.value)
 })
 
@@ -35,37 +38,36 @@ const closeProjectModal = () => {
 </script>
 
 <template>
-  <section id="proyectos" class="py-24 bg-zinc-950 transition-colors duration-500 relative overflow-hidden">
-    
-    <!-- Background Glows -->
-    <div class="absolute top-1/4 right-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-1/4 left-10 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-6 relative z-10 space-y-16">
+  <section id="proyectos" class="py-24 bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-6 space-y-16">
       
       <!-- Encabezado de la Sección -->
       <div class="text-center max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-950/40 text-blue-300 border border-blue-800/60">
-          <Icon name="lucide:code-2" size="14" /> Case Studies & Arquitectura de Software
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-zinc-200 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-300 dark:border-zinc-800">
+          <Icon name="material-symbols:code" size="14" />
+          Arquitectura de Software & Sistemas Reales
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-zinc-100 tracking-tight">
-          Proyectos <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">Destacados</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
+          Proyectos Destacados:
+          <span class="text-blue-600 dark:text-blue-500">
+            Sistemas en Producción
+          </span>
         </h2>
-        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed font-normal">
-          Arquitecturas de producción reales, diseño de microservicios, aplicaciones móviles offline-first y soluciones asistidas por IA.
+        <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed font-normal">
+          Arquitecturas de producción reales, inferencia de IA local Air-Gapped, aplicaciones móviles B2B multi-tenant y microservicios empresariales.
         </p>
       </div>
 
       <!-- Filtros por Categoria -->
-      <div class="flex flex-wrap items-center justify-center gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
         <button
           v-for="cat in categories"
           :key="cat.value"
           @click="selectedCategory = cat.value"
-          class="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 border"
+          class="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           :class="selectedCategory === cat.value
-            ? 'bg-blue-600 text-white border-blue-500 shadow-lg shadow-blue-600/20 scale-105'
-            : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-700 hover:text-zinc-100'"
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-700'"
         >
           <Icon :name="cat.icon" size="16" />
           {{ cat.label }}
@@ -73,7 +75,7 @@ const closeProjectModal = () => {
       </div>
 
       <!-- Grilla de Tarjetas de Proyecto -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
         <SectionsProjectCard
           v-for="project in filteredProjects"
           :key="project.id"
